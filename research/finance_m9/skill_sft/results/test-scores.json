@@ -1,0 +1,674 @@
+{
+  "all": {
+    "scores": {
+      "n": 417,
+      "before": 281,
+      "after": 284,
+      "wins": 3,
+      "losses": 0,
+      "expert": 62,
+      "old_calls": 2985,
+      "calls": 2985,
+      "old_valid": 417,
+      "valid": 417
+    },
+    "cats": {
+      "机构用户交易数据": {
+        "n": 121,
+        "before": 121,
+        "after": 121,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 866,
+        "calls": 866,
+        "old_valid": 121,
+        "valid": 121
+      },
+      "股票数据": {
+        "n": 34,
+        "before": 21,
+        "after": 24,
+        "wins": 3,
+        "losses": 0,
+        "expert": 5,
+        "old_calls": 244,
+        "calls": 244,
+        "old_valid": 34,
+        "valid": 34
+      },
+      "债券数据": {
+        "n": 117,
+        "before": 38,
+        "after": 38,
+        "wins": 0,
+        "losses": 0,
+        "expert": 57,
+        "old_calls": 835,
+        "calls": 835,
+        "old_valid": 117,
+        "valid": 117
+      },
+      "网络设备和信息系统的配置数据": {
+        "n": 48,
+        "before": 17,
+        "after": 17,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 339,
+        "calls": 339,
+        "old_valid": 48,
+        "valid": 48
+      },
+      "财务数据": {
+        "n": 32,
+        "before": 30,
+        "after": 30,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 225,
+        "calls": 225,
+        "old_valid": 32,
+        "valid": 32
+      },
+      "日志数据": {
+        "n": 22,
+        "before": 21,
+        "after": 21,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 165,
+        "calls": 165,
+        "old_valid": 22,
+        "valid": 22
+      },
+      "机构用户基本信息": {
+        "n": 26,
+        "before": 18,
+        "after": 18,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 189,
+        "calls": 189,
+        "old_valid": 26,
+        "valid": 26
+      },
+      "理财数据": {
+        "n": 13,
+        "before": 12,
+        "after": 12,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 94,
+        "calls": 94,
+        "old_valid": 13,
+        "valid": 13
+      },
+      "人力资源数据": {
+        "n": 4,
+        "before": 3,
+        "after": 3,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 28,
+        "calls": 28,
+        "old_valid": 4,
+        "valid": 4
+      }
+    },
+    "tables": {
+      "XT_NTC_TRDFLOW": {
+        "n": 72,
+        "before": 72,
+        "after": 72,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 511,
+        "calls": 511,
+        "old_valid": 72,
+        "valid": 72
+      },
+      "T_SZQS_V52_YWLBYSJSJG": {
+        "n": 23,
+        "before": 18,
+        "after": 19,
+        "wins": 1,
+        "losses": 0,
+        "expert": 3,
+        "old_calls": 167,
+        "calls": 167,
+        "old_valid": 23,
+        "valid": 23
+      },
+      "THGJY": {
+        "n": 117,
+        "before": 38,
+        "after": 38,
+        "wins": 0,
+        "losses": 0,
+        "expert": 57,
+        "old_calls": 835,
+        "calls": 835,
+        "old_valid": 117,
+        "valid": 117
+      },
+      "TSYS_USER_LOGIN": {
+        "n": 21,
+        "before": 1,
+        "after": 1,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 147,
+        "calls": 147,
+        "old_valid": 21,
+        "valid": 21
+      },
+      "TZZSCGTZ_HZ": {
+        "n": 21,
+        "before": 21,
+        "after": 21,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 147,
+        "calls": 147,
+        "old_valid": 21,
+        "valid": 21
+      },
+      "TSYSINFO_STATISTICALLIST": {
+        "n": 25,
+        "before": 16,
+        "after": 16,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 178,
+        "calls": 178,
+        "old_valid": 25,
+        "valid": 25
+      },
+      "XT_FS_TXTRDFLOW": {
+        "n": 49,
+        "before": 49,
+        "after": 49,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 355,
+        "calls": 355,
+        "old_valid": 49,
+        "valid": 49
+      },
+      "XT_OPM_LOGINFLOW": {
+        "n": 22,
+        "before": 21,
+        "after": 21,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 165,
+        "calls": 165,
+        "old_valid": 22,
+        "valid": 22
+      },
+      "TCUSTOMERINFO": {
+        "n": 26,
+        "before": 18,
+        "after": 18,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 189,
+        "calls": 189,
+        "old_valid": 26,
+        "valid": 26
+      },
+      "TQSKJZLS": {
+        "n": 2,
+        "before": 2,
+        "after": 2,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 15,
+        "calls": 15,
+        "old_valid": 2,
+        "valid": 2
+      },
+      "ZWPZK": {
+        "n": 2,
+        "before": 0,
+        "after": 0,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 14,
+        "calls": 14,
+        "old_valid": 2,
+        "valid": 2
+      },
+      "T_XJKMSXDZB": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 49,
+        "calls": 49,
+        "old_valid": 7,
+        "valid": 7
+      },
+      "XT_BF_PATNINFO": {
+        "n": 13,
+        "before": 12,
+        "after": 12,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 94,
+        "calls": 94,
+        "old_valid": 13,
+        "valid": 13
+      },
+      "T_SHQS_YWLBYGH": {
+        "n": 11,
+        "before": 3,
+        "after": 5,
+        "wins": 2,
+        "losses": 0,
+        "expert": 2,
+        "old_calls": 77,
+        "calls": 77,
+        "old_valid": 11,
+        "valid": 11
+      },
+      "TSYS_ORG_USER": {
+        "n": 4,
+        "before": 3,
+        "after": 3,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 28,
+        "calls": 28,
+        "old_valid": 4,
+        "valid": 4
+      },
+      "XT_OPM_USER_ROLE": {
+        "n": 2,
+        "before": 0,
+        "after": 0,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 14,
+        "calls": 14,
+        "old_valid": 2,
+        "valid": 2
+      }
+    }
+  },
+  "previous_five": {
+    "scores": {
+      "n": 5,
+      "before": 5,
+      "after": 5,
+      "wins": 0,
+      "losses": 0,
+      "expert": 0,
+      "old_calls": 36,
+      "calls": 36,
+      "old_valid": 5,
+      "valid": 5
+    },
+    "cats": {
+      "机构用户交易数据": {
+        "n": 5,
+        "before": 5,
+        "after": 5,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 36,
+        "calls": 36,
+        "old_valid": 5,
+        "valid": 5
+      }
+    },
+    "tables": {
+      "XT_FS_TXTRDFLOW": {
+        "n": 2,
+        "before": 2,
+        "after": 2,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 15,
+        "calls": 15,
+        "old_valid": 2,
+        "valid": 2
+      },
+      "XT_NTC_TRDFLOW": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 21,
+        "calls": 21,
+        "old_valid": 3,
+        "valid": 3
+      }
+    }
+  },
+  "repurchase16": {
+    "scores": {
+      "n": 16,
+      "before": 5,
+      "after": 5,
+      "wins": 0,
+      "losses": 0,
+      "expert": 5,
+      "old_calls": 117,
+      "calls": 117,
+      "old_valid": 16,
+      "valid": 16
+    },
+    "cats": {
+      "债券数据": {
+        "n": 16,
+        "before": 5,
+        "after": 5,
+        "wins": 0,
+        "losses": 0,
+        "expert": 5,
+        "old_calls": 117,
+        "calls": 117,
+        "old_valid": 16,
+        "valid": 16
+      }
+    },
+    "tables": {
+      "THGJY": {
+        "n": 16,
+        "before": 5,
+        "after": 5,
+        "wins": 0,
+        "losses": 0,
+        "expert": 5,
+        "old_calls": 117,
+        "calls": 117,
+        "old_valid": 16,
+        "valid": 16
+      }
+    }
+  },
+  "outside_previous_three": {
+    "scores": {
+      "n": 179,
+      "before": 122,
+      "after": 125,
+      "wins": 3,
+      "losses": 0,
+      "expert": 5,
+      "old_calls": 1284,
+      "calls": 1284,
+      "old_valid": 179,
+      "valid": 179
+    },
+    "cats": {
+      "股票数据": {
+        "n": 34,
+        "before": 21,
+        "after": 24,
+        "wins": 3,
+        "losses": 0,
+        "expert": 5,
+        "old_calls": 244,
+        "calls": 244,
+        "old_valid": 34,
+        "valid": 34
+      },
+      "网络设备和信息系统的配置数据": {
+        "n": 48,
+        "before": 17,
+        "after": 17,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 339,
+        "calls": 339,
+        "old_valid": 48,
+        "valid": 48
+      },
+      "机构用户基本信息": {
+        "n": 26,
+        "before": 18,
+        "after": 18,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 189,
+        "calls": 189,
+        "old_valid": 26,
+        "valid": 26
+      },
+      "日志数据": {
+        "n": 22,
+        "before": 21,
+        "after": 21,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 165,
+        "calls": 165,
+        "old_valid": 22,
+        "valid": 22
+      },
+      "财务数据": {
+        "n": 32,
+        "before": 30,
+        "after": 30,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 225,
+        "calls": 225,
+        "old_valid": 32,
+        "valid": 32
+      },
+      "理财数据": {
+        "n": 13,
+        "before": 12,
+        "after": 12,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 94,
+        "calls": 94,
+        "old_valid": 13,
+        "valid": 13
+      },
+      "人力资源数据": {
+        "n": 4,
+        "before": 3,
+        "after": 3,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 28,
+        "calls": 28,
+        "old_valid": 4,
+        "valid": 4
+      }
+    },
+    "tables": {
+      "T_SHQS_YWLBYGH": {
+        "n": 11,
+        "before": 3,
+        "after": 5,
+        "wins": 2,
+        "losses": 0,
+        "expert": 2,
+        "old_calls": 77,
+        "calls": 77,
+        "old_valid": 11,
+        "valid": 11
+      },
+      "T_SZQS_V52_YWLBYSJSJG": {
+        "n": 23,
+        "before": 18,
+        "after": 19,
+        "wins": 1,
+        "losses": 0,
+        "expert": 3,
+        "old_calls": 167,
+        "calls": 167,
+        "old_valid": 23,
+        "valid": 23
+      },
+      "TSYS_USER_LOGIN": {
+        "n": 21,
+        "before": 1,
+        "after": 1,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 147,
+        "calls": 147,
+        "old_valid": 21,
+        "valid": 21
+      },
+      "TCUSTOMERINFO": {
+        "n": 26,
+        "before": 18,
+        "after": 18,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 189,
+        "calls": 189,
+        "old_valid": 26,
+        "valid": 26
+      },
+      "XT_OPM_LOGINFLOW": {
+        "n": 22,
+        "before": 21,
+        "after": 21,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 165,
+        "calls": 165,
+        "old_valid": 22,
+        "valid": 22
+      },
+      "TZZSCGTZ_HZ": {
+        "n": 21,
+        "before": 21,
+        "after": 21,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 147,
+        "calls": 147,
+        "old_valid": 21,
+        "valid": 21
+      },
+      "TSYSINFO_STATISTICALLIST": {
+        "n": 25,
+        "before": 16,
+        "after": 16,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 178,
+        "calls": 178,
+        "old_valid": 25,
+        "valid": 25
+      },
+      "T_XJKMSXDZB": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 49,
+        "calls": 49,
+        "old_valid": 7,
+        "valid": 7
+      },
+      "TQSKJZLS": {
+        "n": 2,
+        "before": 2,
+        "after": 2,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 15,
+        "calls": 15,
+        "old_valid": 2,
+        "valid": 2
+      },
+      "XT_BF_PATNINFO": {
+        "n": 13,
+        "before": 12,
+        "after": 12,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 94,
+        "calls": 94,
+        "old_valid": 13,
+        "valid": 13
+      },
+      "ZWPZK": {
+        "n": 2,
+        "before": 0,
+        "after": 0,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 14,
+        "calls": 14,
+        "old_valid": 2,
+        "valid": 2
+      },
+      "TSYS_ORG_USER": {
+        "n": 4,
+        "before": 3,
+        "after": 3,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 28,
+        "calls": 28,
+        "old_valid": 4,
+        "valid": 4
+      },
+      "XT_OPM_USER_ROLE": {
+        "n": 2,
+        "before": 0,
+        "after": 0,
+        "wins": 0,
+        "losses": 0,
+        "expert": 0,
+        "old_calls": 14,
+        "calls": 14,
+        "old_valid": 2,
+        "valid": 2
+      }
+    }
+  }
+}

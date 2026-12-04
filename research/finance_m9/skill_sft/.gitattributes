@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.csv text eol=lf
+*.safetensors binary
+weights/**/examples.json -text

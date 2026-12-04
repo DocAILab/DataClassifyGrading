@@ -1,14 +1,5 @@
-# ---- Repository data policy ----
-# Only data/README.md and data/knowledge/**/*.json may be tracked under data/.
-/data/**
-!/data/README.md
-!/data/knowledge/
-!/data/knowledge/**/
-!/data/knowledge/**/*.json
-
-# Production task assets and generated results are always runtime-local.
-/cfg/task/corpus/
-/cfg/task/registry/
+# Local data, model caches and generated results
+/data/
 /artifacts/
 /.artifacts/
 /local-assets/

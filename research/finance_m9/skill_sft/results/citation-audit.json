@@ -1,0 +1,16 @@
+{
+  "corrected": 13,
+  "cited_field_description": 0,
+  "quotes": {
+    "交易明细表": 2,
+    "业务类别交易明细表": 11
+  },
+  "val_classes_with_same_complete_table_description": {
+    "交易明细表": {
+      "股票数据": 7
+    },
+    "业务类别交易明细表": {
+      "股票数据": 19
+    }
+  }
+}

@@ -1,139 +1,17 @@
-# Data Classify-Grading (DCG)
+# 金融字段分类与敏感等级判定
 
-**An Agentic Framework for Automated Data Classification and Sensitivity Grading of Database Fields**
+此分支维护金融 M9 主线。Teacher200 学生 Planner 查询字段与表证据，两套从 Scale1169 续训的 Skill 分别用于排序和股票与机构交易分类。完整 Val422 类别和等级同时正确为 **260/422**，官方 TEST 的 16 张具名表为 **284/417**。
 
-DCG is an LLM-agent-based system that automatically determines the **data category** and **sensitivity level** of a database field. Given a field (which may be expressed in English, *pinyin*, or an abbreviation), its surrounding database/table metadata, and a domain-specific classification-grading standard corpus (e.g., finance, education, automotive), the agent first expands the semantic meaning of the field, then matches it against a multi-level category taxonomy and a sensitivity-level scale.
+| 模块 | 入口 |
+| --- | --- |
+| 教师采集、200 个训练字段的示范与导出 | [教师数据](research/finance_m9/teacher200/teacher/README.md) |
+| Planner SFT 与 GRPO 对照训练、断点与权重 | [Teacher200 实验](research/finance_m9/teacher200/README.md) |
+| 分类 Skill SFT、两套 LoRA、端到端推理和逐字段评分 | [入选方案及运行命令](research/finance_m9/skill_sft/README.md) |
+| 数据如何流经各模块 | [金融主线说明](research/finance_m9/README.md) |
+| 逐个查找代码文件的职责 | [主线代码索引](docs/code-index/README.md) |
 
+在仓库根目录执行以下命令，可用 Python 标准库复核 839 个字段的发布成绩及两套适配器的 SHA-256。
 
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Task](#task-definition)
-- [Method](#method)
-- [Datasets](#datasets)
-- [Experiments](#experiments)
-
-
----
-
-## Overview
-
-- **Task-oriented agent** for data classification and grading, built as a clean, well-structured code repository.
-- Handles **real-world field naming ambiguity**: fields can be English names, *pinyin*, or abbreviations — the agent expands semantic meaning before matching labels.
-- Covers **four-level category taxonomy** (root → branch → subbranch → leaf) plus a **sensitivity level** for each field.
-- Tested on **three public domains**: Finance, Education, and Vehicle.
-- **Two-stage post-training pipeline**: Planner-only **SFT** followed by **GRPO reinforcement learning** on top of the **Qwen3.5-9B-Instruct** base model, powered by the **VeRL** training framework.
-- Provides a **full evaluation suite**: exact-match, macro/weighted F1, hallucination rates, terminal parse rates, and token-cost statistics.
-
----
-
-## Task
-
-Given:
-
-- a database **field** `x` (field name, type, description, and example values),
-- the surrounding **metadata** `m` (database and table names/descriptions),
-- a **corpus** `c` of classification & grading standards (the domain's official category/level definitions), and
-- the label space `L` (candidate categories and levels),
-
-the model must output the field's **data category** `c_i` (at the leaf level and its ancestors) and its **sensitivity level** `l_j`.
-
-Because fields are frequently written in English, *pinyin*, or abbreviations, the framework first **expands the semantic meaning** of each field (via dedicated skills), and only then matches it against the classification-grading labels.
-
-```text
-Input  : (field x, metadata m, standard corpus c, label space L)
-Output : (category c_i, sensitivity level l_j)
+```bash
+python research/finance_m9/skill_sft/verify.py
 ```
-
----
-
-## Method
-
-DCG is an **agentic DSL + program-execution** approach. The agent is built around:
-
-1. **Semantic interpretation** — expand field names/abbreviations into their full meanings using domain knowledge and metadata.
-2. **DSL Skill Library** — reusable, composable skills such as *metadata acquisition*, *semantic interpretation*, *standard alignment*, and *evidence reasoning*.
-3. **Program generation & execution** — a Planner generates a **program** consisting of ordered steps with state references; the program is executed against the skill library, and candidate categories are retrieved with evidence.
-4. **Interactive agent loop** — the agent iterates (bounded by a maximum number of rounds), observing execution results and replanning within a fixed budget when needed.
-5. **Post-training** — the Planner is first supervised on real teacher execution trajectories (**DCG-SFT**), then optimized with **GRPO** in the real program-execution environment.
-
-![](resource/method1.png)
-
-
-### Baselines
-
-| ID | Name | Description |
-|----|------|-------------|
-| `NONT-A` | **Base-LLM** | Directly answer category + level from metadata and standards; no skills, no SFT/RL. |
-| `NONT-B` | **CoreSkill** | Fixed two-step skill flow: ① retrieve top-5 candidate categories; ② select top-1 with evidence and output category + level. |
-| `NONT-C` | **StepSkill** | Step-wise agent over a full skill library: pick one action, read the observation, then decide the next step. |
-| `NONT-D` | **ProgSkill** | Program-based orchestration: Planner emits an ordered program and can replan within a fixed budget. No training. |
-| `TRAIN-A` | **DCG-SFT** | Same execution framework as ProgSkill, but the Planner is fine-tuned on real teacher trajectories. |
-| `TRAIN-B` | **DCGAgent-9B** | SFT initialization + GRPO reinforcement learning in the real program-execution environment. |
-
----
-
-## Datasets
-
-We release classification-grading datasets for three domains, together with their standard corpora, on Hugging Face:
-
-**DataHub**: [https://huggingface.co/datasets/DocAILab/DCG](https://huggingface.co/datasets/DocAILab/DCG/tree/main)
-
-### Dataset Naming
-
-| Type | Finance | Education | Automotive |
-|------|---------|-----------|------------|
-| Dataset | `DCG_FIN` | `DCG_EDU` | `DCG_VEH` |
-| Corpus  | `DCG_FIN_Corpus` | `DCG_EDU_Corpus` | `DCG_VEH_Corpus` |
-
-### Statistics
-
-**Education (`DCG_EDU`)**
-
-| Split | Samples | Leaf Categories Covered |
-|-------|---------|------------------------|
-| SFT | 736 | 7 |
-| RL Train | 252 | 6 |
-| Val | 195 | 7 |
-| Test | 300 | 7 |
-
-**Finance (`DCG_FIN`)**
-
-| Split | Samples | Leaf Categories Covered |
-|-------|---------|------------------------|
-| SFT | 1,000 | 12 |
-| RL Train | 1,083 | 9 |
-| Val | 422 | 8 |
-| Test | 427 | 9 |
-
-**Automotive (`DCG_VEH`)**
-
-| Split | Samples | Leaf Categories Covered |
-|-------|---------|------------------------|
-| SFT | 1,000 | 40 |
-| RL Train | 1,451 | 40 |
-| Val | 181 | 22 |
-| Test | 181 | 21 |
-
-**Steel (`DCG_STEEL`, currently excluded from experiments)**
-
-| SFT (non-trajectory) | Train | Val | Test | Leaf (L4) | Subbranch (L3) | Branch (L2) | Root (L1) | Corpus Entries |
-|----------------------|-------|-----|------|-----------|-----------------|-------------|-----------|----------------|
-| 2,200 | 14,521 | 1,926 | 1,946 | 233 | 54 | 15 | 3 | 233 |
-
----
-
-## Experiments
-
-The main experiments evaluate **model × dataset** across the three domains (Finance, Education, Automotive), with controlled comparisons:
-
-| Contrast | Configs | Question |
-|----------|---------|----------|
-| C1 – Basic pipeline | `NONT-A` ↔ `NONT-B` | What is the gain of adding a simple retrieve–decide skill flow over direct answering? |
-| A1 – Orchestration paradigm | `NONT-C` ↔ `NONT-D` | Program vs. step-wise action selection under matched conditions. |
-| A2 – Planner SFT ablation | `NONT-D` ↔ `TRAIN-A` | Does trajectory-supervised fine-tuning of the Planner help? |
-| A3 – RL ablation (upcoming) | `TRAIN-A` ↔ `TRAIN-B` | Does GRPO provide additional gains over SFT? |
-
----

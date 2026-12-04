@@ -1,5 +1,0 @@
-- name: dataclassify_cascade
-  _target_: script.verl.rl.cascade_agent_loop.DataClassifyCascadeAgentLoop
-  registry_path: ${oc.env:DATACLASSIFY_RLOO_REGISTRY}
-  corpus_path: ${oc.env:DATACLASSIFY_RLOO_CORPUS}
-  grading_manifest_path: ${oc.env:DATACLASSIFY_RLOO_GRADING_MANIFEST}

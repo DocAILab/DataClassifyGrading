@@ -1,0 +1,2 @@
+runtime/** -text
+runtime-sha256.json text eol=lf
