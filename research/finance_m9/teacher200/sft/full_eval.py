@@ -11,10 +11,10 @@ import sys
 import time
 import traceback
 
-import eval_smoke as pilot
+import evaluate_fields
 
-ROOT = pilot.ROOT
-INPUT = pilot.M9 / "val422/val422-inputs.json"
+ROOT = evaluate_fields.ROOT
+INPUT = evaluate_fields.M9 / "val422/val422-inputs.json"
 ARMS = ("student",)
 EXPECTED = {
     "student": "1d527f90b632a80809d6b0e152d62e04c773711c9ceb73ae8b441d7cb2f0bcd0",
@@ -117,7 +117,7 @@ def work(arm, uuid):
                 processed += 1
                 if processed >= BATCH:
                     return
-    pilot.evaluate(arm, source_ids=claimed(), output=ROOT/"runs")
+    evaluate_fields.evaluate(arm, source_ids=claimed(), output=ROOT/"runs")
 
 
 def counts(directory, arm):
@@ -159,7 +159,7 @@ def queue():
                 write(ROOT/"complete.json",state)
                 return
             try:
-                free=pilot.idle()
+                free=evaluate_fields.idle()
             except (OSError,subprocess.SubprocessError) as exc:
                 write(ROOT/"gpu-query-error.json",dict(at=now,error=repr(exc)))
                 free=[]
@@ -170,7 +170,7 @@ def queue():
                 card=lock(Path.home()/(".finance-student-sft-"+gpu+".lock"))
                 if card is None:
                     continue
-                if gpu not in pilot.idle():
+                if gpu not in evaluate_fields.idle():
                     card.close()
                     continue
                 arm=min(eligible,key=lambda a:done[a]+BATCH*running[a])
@@ -195,7 +195,7 @@ if __name__=="__main__":
                     if owner is not None:
                         stack.enter_context(owner)
                         if not (ROOT/"评分.json").exists():
-                            sys.path.insert(0,str(pilot.STUDY))
+                            sys.path.insert(0,str(evaluate_fields.STUDY))
                             from archive_run import finish
                             finish("sft", ROOT)
         except Exception:

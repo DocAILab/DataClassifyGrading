@@ -1,2 +1,1 @@
-# Preserve the archived input checksum on Windows and Unix checkouts.
-nontraining-79/study.json text eol=lf
+*.json text eol=lf

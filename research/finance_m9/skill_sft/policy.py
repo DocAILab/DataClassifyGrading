@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from model import SCALE1169, verify_adapter
-from native_assets import B80, EXPERIMENTS
+from native_assets import B80, ROOT, read
 
 WEIGHTS = {
     "ranker": "3d9ef90410620107f4653a3c6d21195a87353c0e65656ee0a3190e23e7a198a1",
@@ -63,6 +63,7 @@ def install(backend):
     backend.model.eval()
     backend.model.requires_grad_(False)
     backend.rank_adapter = "ranker"
-    guard = load("skill_sft_evidence_guard", EXPERIMENTS / "dependencies" / B80 /
-                 "vendor/finance_program_teacher_evidence_20261020_r1/boundary.py")
+    guard_key = B80 + "/vendor/finance_program_teacher_evidence_20261020_r1/boundary.py"
+    guard_path = read(ROOT / "native/files.json")[guard_key]["source"]
+    guard = load("skill_sft_evidence_guard", ROOT / guard_path)
     backend.skill_sft = SkillSFT(guard.classification_response)

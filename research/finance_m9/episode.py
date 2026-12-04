@@ -57,7 +57,7 @@ def run_episode(public, case, backend, *, sample=False, record_token_limit=False
     from resource_policy12 import ContextBudgetExceeded
     from prompt200 import format_messages
     from support import load
-    selected_evidence = load("m9_selected_context_evidence", ROOT.parent / "finance_teacher/runtime/collector/selected_context_evidence.py")
+    selected_evidence = load("m9_selected_context_evidence", ROOT / "teacher200/teacher/runtime/collector/selected_context_evidence.py")
 
     env = environment(public, case)
     actions = []

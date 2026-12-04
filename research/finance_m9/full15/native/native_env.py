@@ -4,7 +4,7 @@ import json
 from types import SimpleNamespace
 from dataflow import VersionedFlow,leaves
 from reward import QueryLedger
-from support import ROOT,VAL,load,native,digest
+from support import ROOT,load,native,digest
 
 
 class Recorder:

@@ -1,25 +1,13 @@
 """On-policy Planner GRPO with a frozen fresh162 reference and M9 Skill routing."""
-import importlib.util
 import json
 from pathlib import Path
 import tempfile
 
 from episode import run_episode
 from model import TEMPERATURE, sha
-from native_assets import EXPERIMENTS, read
-
-MATH = EXPERIMENTS / "finance_program_grpo_full_migrated_20261027_r3"
-
-
-def _math_module(name):
-    spec = importlib.util.spec_from_file_location("m9_" + name, MATH / (name + ".py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-policy = _math_module("policy_math")
-advantages = _math_module("grpo_math").advantages
+from native_assets import read
+import policy_math as policy
+from grpo_math import advantages
 
 
 def references(path, public, split):

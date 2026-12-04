@@ -11,33 +11,8 @@ import time
 from batch_plan import make_batches
 from model import BASE_REVISION, load_base, sha
 from partial_contract import make_decision, encode_option
-from native_assets import ROOT, EXPERIMENTS, read
-
-
-def planner_contract():
-    import importlib.util
-    source = EXPERIMENTS / "dependencies/finance_program_student_fresh162_20261022_r5/dataset_contract.py"
-    spec = importlib.util.spec_from_file_location("fresh162_dataset", source)
-    contract = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(contract)
-    return contract
-
-
-def planner_examples(path, tok):
-    if sha(path) != "64485902717aa33ce58f5ed0719ed22f49b3c836b8739ef0cf45f42f47761020":
-        raise ValueError("Expected the frozen fresh162 train162.jsonl in its original order and encoding")
-    contract = planner_contract()
-    rows = [json.loads(line) for line in path.read_bytes().splitlines()]
-    if len(rows) != 162 or len({r["id"] for r in rows}) != 162:
-        raise ValueError("Supply the original ordered 162 demonstrations")
-    examples = []
-    for row in rows:
-        if set(row) != {"id", "messages", "completion"} or [m["role"] for m in row["messages"]] != ["system", "user"]:
-            raise ValueError("Invalid Planner demonstration")
-        contract.validate_program(row["completion"])
-        encoded = contract.encode_completion(tok, row, 49152)
-        examples.append((encoded["input_ids"], encoded["target_length"]))
-    return examples
+from native_assets import ROOT, read
+import planner_data
 
 
 def teacher_examples(path, tok, limit, *, preview=False):
@@ -45,7 +20,6 @@ def teacher_examples(path, tok, limit, *, preview=False):
     if (manifest["preview"] is not preview or manifest["data_sha256"] != sha(path)
             or not preview and (manifest["sources"] != 200 or not manifest["archive_sha256"])):
         raise ValueError("Teacher dataset and final archive identity are required")
-    contract = planner_contract()
     turns, sources, examples = set(), set(), []
     with path.open(encoding="utf-8") as rows:
         for line in rows:
@@ -54,8 +28,8 @@ def teacher_examples(path, tok, limit, *, preview=False):
             if (key in turns or set(row) != {"source_id", "turn", "messages", "completion"}
                     or [m["role"] for m in row["messages"]] != ["system", "user"]):
                 raise ValueError("Unexpected teacher Planner turn")
-            contract.validate_program(row["completion"])
-            encoded = contract.encode_completion(tok, row, limit)
+            planner_data.validate_program(row["completion"])
+            encoded = planner_data.encode_completion(tok, row, limit)
             examples.append((encoded["input_ids"], encoded["target_length"]))
             turns.add(key)
             sources.add(key[0])
@@ -86,7 +60,7 @@ def skill_examples(path, tok):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("component", choices=["planner", "skill", "teacher-planner"])
+    parser.add_argument("component", choices=["skill", "teacher-planner"])
     for key in ("model", "data", "output"):
         parser.add_argument("--" + key, required=True, type=Path)
     args = parser.parse_args()
@@ -97,8 +71,7 @@ def main():
     from transformers import set_seed
 
     teacher = args.component == "teacher-planner"
-    planner = args.component in ("planner", "teacher-planner")
-    seed = 20261022 if planner else 2026110502
+    seed = 20261022 if teacher else 2026110502
     set_seed(seed)
     base, tok = load_base(args.model)
     if teacher and os.getenv("FINANCE_BOUNDED_DELTA") == "1":
@@ -111,7 +84,7 @@ def main():
     if teacher:
         examples = teacher_examples(args.data, tok, base.config.text_config.max_position_embeddings)
     else:
-        examples = (planner_examples if planner else skill_examples)(args.data, tok)
+        examples = skill_examples(args.data, tok)
     model = get_peft_model(base, LoraConfig(r=8, lora_alpha=16, lora_dropout=.05,
                            bias="none", task_type="CAUSAL_LM", target_modules=targets))
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -120,9 +93,9 @@ def main():
     active = [p for p in model.parameters() if p.requires_grad]
     if sum(p.numel() for p in active) != 3473408:
         raise ValueError("Unexpected trainable parameters")
-    optimizer = torch.optim.AdamW(active, lr=1e-4 if planner else 5e-5, weight_decay=.01)
+    optimizer = torch.optim.AdamW(active, lr=1e-4 if teacher else 5e-5, weight_decay=.01)
     batches = ([list(range(i, min(i + 16, len(examples)))) for i in range(0, len(examples), 16)]
-               if planner else make_batches(len(examples), 8, seed))
+               if teacher else make_batches(len(examples), 8, seed))
     work = Path(os.environ["FINANCE_TRAIN_DIR"]) if teacher and "FINANCE_TRAIN_DIR" in os.environ else None
     checkpoint = work / "resume.pt" if work else None
     start = 0

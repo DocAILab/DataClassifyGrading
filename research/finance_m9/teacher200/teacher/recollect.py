@@ -1,5 +1,6 @@
 """Request fresh teacher replies under each retained field's recorded protocol."""
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -8,7 +9,23 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PACKAGE = HERE.parents[2] / "finance_teacher"
+
+
+def prepare_worker(worker):
+    """Materialize the collector's pinned import layout in a private directory."""
+    original = json.loads((HERE / "runtime-sha256.json").read_bytes())
+    sources = json.loads((HERE / "runtime-layout.json").read_bytes())
+    manifest = {}
+    for virtual, relative in sources.items():
+        source = HERE / relative
+        if hashlib.sha256(source.read_bytes()).hexdigest() != original[virtual]:
+            raise ValueError(f"Unexpected teacher input or runtime source: {relative}")
+        destination = worker / virtual
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+        manifest[virtual] = original[virtual]
+    (worker / "runtime-sha256.json").write_bytes(
+        json.dumps(manifest, sort_keys=True, indent=2).encode("utf-8"))
 
 
 def main():
@@ -22,10 +39,7 @@ def main():
         parser.error(f"Source index outside the released 200 fields: {unknown}")
     with tempfile.TemporaryDirectory() as temp:
         worker = Path(temp)
-        shutil.copytree(PACKAGE / "runtime", worker / "runtime", ignore=shutil.ignore_patterns("__pycache__"))
-        (worker / "inputs").mkdir()
-        shutil.copyfile(HERE / "cohort.json.gz", worker / "inputs/cohort.json.gz")
-        shutil.copyfile(HERE / "runtime-sha256.json", worker / "runtime-sha256.json")
+        prepare_worker(worker)
         collector = worker / "runtime/collector"
         for index in args.indices:
             output = args.output.resolve() / f"field-{index:03d}"
