@@ -138,7 +138,7 @@ class Backend:
         if len(trie["nodes"]) != 3 or any(len(path) != 2 for path in trie["leaves"].values()):
             raise ValueError("Tokenizer does not match the frozen 12-ID search protocol")
         scores = {}
-        with self.route(None), torch.inference_mode():
+        with self.route(getattr(self, "rank_adapter", None)), torch.inference_mode():
             for node in trie["nodes"]:
                 x = self.tensor(node["input_ids"])
                 logits = self.model(input_ids=x, attention_mask=torch.ones_like(x),
@@ -147,11 +147,11 @@ class Backend:
                 scores[node["node_id"]] = {str(i): float(logits[i] - normalizer) for i in node["next_tokens"]}
         return rank_reply(rank_options(trie, scores, options)["option_ids"])
 
-    def call(self, stage, messages, *, sample):
+    def call(self, stage, messages, *, sample, adapter=None):
         import torch
         if stage.startswith("SEARCH_STANDARD_"):
             return self.rank(messages), None
-        route = adapter_route(stage)
+        route = adapter if adapter is not None else adapter_route(stage)
         tok = self.tokenizer
         text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         prompt = tok(text, add_special_tokens=False)["input_ids"]

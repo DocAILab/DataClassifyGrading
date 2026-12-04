@@ -66,9 +66,11 @@ def run_episode(public, case, backend, *, sample=False, record_token_limit=False
     errors = []
     limit = []
     rank_limits = []
+    policy = getattr(backend, "skill_sft", None)
+    order = []
 
     def generate(messages):
-        nonlocal cost
+        nonlocal cost, order
         if limit:
             raise ValueError("Episode already exhausted the generation token allowance")
         first = messages[0]["content"].splitlines()[0]
@@ -84,7 +86,11 @@ def run_episode(public, case, backend, *, sample=False, record_token_limit=False
                 raise RuntimeError("M9 episode budget exhausted")
             prompt = disclose_descriptions(format_messages(messages), backend.registry)
             prompt = selected_evidence.project(prompt)
-            text, action = backend.call(stage, prompt, sample=sample)
+            if policy is None:
+                text, action = backend.call(stage, prompt, sample=sample)
+            else:
+                text, action, order, extra = policy.call(backend, stage, prompt, order, 64 - cost)
+                cost += extra
             if action is not None:
                 actions.append(action)
             return text

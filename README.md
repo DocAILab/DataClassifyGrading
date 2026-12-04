@@ -2,6 +2,8 @@
 
 **An Agentic Framework for Automated Data Classification and Sensitivity Grading of Database Fields**
 
+**金融分类 Skill SFT** 在 Teacher200 Planner 上用两套从 Scale1169 续训的 LoRA 排序和分类。与上一版排序方案逐字段相比，类别与等级同时正确的字段在 Val422 从 247 增至 **260**，在官方 TEST 的 16 张具名表上从 281/417 增至 **284/417**。[权重、推理命令与逐字段结果](research/finance_m9/skill_sft/README.md)
+
 **金融分类分级训练主线**用 200 条百炼教师轨迹训练学生 Planner，固定 Scale1169 分类器，再以 `1 / 0.12 / 0.02` 奖励进行 GRPO。Val422 上，SFT 和 RL 分别有 198 和 200 个字段同时答对类别与等级。[代码、权重、运行命令与逐字段结果](research/finance_m9/teacher200/README.md)
 
 本次入选的 [200 条教师轨迹与 SFT 数据导出](research/finance_m9/teacher200/teacher/README.md) 和[共享教师运行时](research/finance_teacher/README.md)随分支提供。

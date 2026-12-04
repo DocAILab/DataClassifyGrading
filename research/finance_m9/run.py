@@ -16,6 +16,8 @@ def main():
     evaluate = subs.add_parser("evaluate", help="Run M9 greedily on VAL")
     evaluate.add_argument("--candidate", type=Path, help="RL checkpoint step-NNN/planner")
     evaluate.add_argument("--references", type=Path, help="Optional scoring labels")
+    evaluate.add_argument("--skill-sft", action="store_true", help="Use the published paired ranker and stock/trade classifier")
+    evaluate.add_argument("--split", choices=("VAL", "TEST"), default="VAL")
     rl = subs.add_parser("train-rl", help="Update the Planner on TRAIN")
     rl.add_argument("--references", required=True, type=Path)
     rl.add_argument("--group-size", type=int, default=4)
@@ -26,7 +28,7 @@ def main():
         command.add_argument("--seed", type=int, default=2026110509)
     args = parser.parse_args()
     training = args.mode == "train-rl"
-    split = "TRAIN" if training else "VAL"
+    split = "TRAIN" if training else args.split
     if training and (args.group_size < 2 or args.batch_sources < 1):
         parser.error("Need at least two samples per group and a positive batch size")
     if args.output.exists():
@@ -38,6 +40,9 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         install_native(prepare(Path(tmp) / "dependencies", public["scopes"]))
         backend = load_backend(args, training=training)
+        if getattr(args, "skill_sft", False):
+            from skill_sft.policy import install
+            install(backend)
         args.output.mkdir(parents=True, exist_ok=False)
         if training:
             summary = train(public, refs, backend, args.output, args.group_size, args.batch_sources)
@@ -55,6 +60,8 @@ def main():
             summary = {"sources": len(cases), "valid": valid, "joint_matches": matches if refs else None}
         summary.update(mode=args.mode, seed=args.seed, sft_planner_sha256=backend.parent,
                        skill_sha256=backend.fixed_skill)
+        if getattr(args, "skill_sft", False):
+            summary["skill_sft"] = backend.skill_sft.weights
         if getattr(args, "candidate", None):
             from model import sha
             summary["evaluated_planner_sha256"] = sha(args.candidate / "adapter_model.safetensors")
