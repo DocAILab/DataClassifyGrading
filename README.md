@@ -4,6 +4,8 @@
 
 **金融实验模块导航**　教师生成示范，Planner 决定查哪些字段和表信息，排序器提出候选，分类器引用证据作答，控制器给出敏感等级。各模块的输入、输出和代码入口见[金融主线说明](research/finance_m9/README.md)。
 
+想查某个文件做什么，可以打开[全仓库逐文件代码索引](docs/code-index/README.md)。本轮训练、推理、评分和测试脚本集中在[金融 M9 文件索引](docs/code-index/finance-m9.md)。
+
 **金融分类 Skill SFT** 在 Teacher200 Planner 上用两套从 Scale1169 续训的 LoRA 排序和分类。与上一版排序方案逐字段相比，类别与等级同时正确的字段在 Val422 从 247 增至 **260**，在官方 TEST 的 16 张具名表上从 281/417 增至 **284/417**。[权重、推理命令与逐字段结果](research/finance_m9/skill_sft/README.md)
 
 **金融分类分级训练主线**用 200 条百炼教师轨迹训练学生 Planner，固定 Scale1169 分类器，再以 `1 / 0.12 / 0.02` 奖励进行 GRPO。Val422 上，SFT 和 RL 分别有 198 和 200 个字段同时答对类别与等级。[代码、权重、运行命令与逐字段结果](research/finance_m9/teacher200/README.md)
