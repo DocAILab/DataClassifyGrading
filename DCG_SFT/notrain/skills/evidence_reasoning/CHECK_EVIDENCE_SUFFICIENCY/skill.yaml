@@ -1,0 +1,7 @@
+name: CHECK_EVIDENCE_SUFFICIENCY
+purpose: Determines whether the current evidence is sufficient for reliable classification.
+definition: CHECK_EVIDENCE_SUFFICIENCY.md
+entrypoint: script/main.py
+callable: run
+settings:
+  evidence_validator: valid_shape

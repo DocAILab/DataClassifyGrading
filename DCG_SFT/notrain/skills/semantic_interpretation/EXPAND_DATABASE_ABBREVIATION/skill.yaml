@@ -1,0 +1,10 @@
+name: EXPAND_DATABASE_ABBREVIATION
+purpose: 展开库名中的英文缩写或拼音首字母，推测所属系统和业务范围。
+definition: EXPAND_DATABASE_ABBREVIATION.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  output_protocol: name-translation-v1
+  evidence_role: model_hypothesis
+  evidence_validator: valid_shape

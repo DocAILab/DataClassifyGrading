@@ -1,0 +1,5 @@
+name: ASSESS_FIELD_NAME_AMBIGUITY
+purpose: 选类前，名称有多种合理释义时对照歧义来源。
+definition: ASSESS_FIELD_NAME_AMBIGUITY.md
+entrypoint: script/main.py
+callable: run

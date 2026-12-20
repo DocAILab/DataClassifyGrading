@@ -1,0 +1,5 @@
+name: ALIGN_CONTEXT_TO_STANDARD
+purpose: Aligns contextual semantic evidence with candidate standard categories.
+definition: ALIGN_CONTEXT_TO_STANDARD.md
+entrypoint: script/main.py
+callable: run

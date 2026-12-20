@@ -1,0 +1,5 @@
+name: FUSE_TABLE_EVIDENCE
+purpose: Integrates all available table-level semantic evidence.
+definition: FUSE_TABLE_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

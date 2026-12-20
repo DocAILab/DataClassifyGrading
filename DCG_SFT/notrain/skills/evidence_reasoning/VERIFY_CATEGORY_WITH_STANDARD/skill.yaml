@@ -1,0 +1,7 @@
+name: VERIFY_CATEGORY_WITH_STANDARD
+purpose: 选类前逐项核验召回候选与标准适用条件。
+definition: VERIFY_CATEGORY_WITH_STANDARD.md
+entrypoint: script/main.py
+callable: run
+settings:
+  statuses: [符合, 明确冲突, 证据不足]

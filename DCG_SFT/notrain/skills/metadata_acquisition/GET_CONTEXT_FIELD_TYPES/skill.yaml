@@ -1,0 +1,11 @@
+name: GET_CONTEXT_FIELD_TYPES
+purpose: Retrieves data types of selected contextual fields as supporting evidence.
+definition: GET_CONTEXT_FIELD_TYPES.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    outputs:
+      context_field_types:
+        neighbor_attribute: field_type
+        neighbors_input: context_fields

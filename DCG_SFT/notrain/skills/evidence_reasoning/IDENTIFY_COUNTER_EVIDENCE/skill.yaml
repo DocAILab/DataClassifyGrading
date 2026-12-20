@@ -1,0 +1,9 @@
+name: IDENTIFY_COUNTER_EVIDENCE
+purpose: 两个候选易混淆时，选类前逐项检验是否有直接反证。
+definition: IDENTIFY_COUNTER_EVIDENCE.md
+entrypoint: script/main.py
+callable: run
+settings:
+  statuses: [明确冲突, 证据不足, 未发现冲突]
+  # 仅当冲突引文无法核对时，允许按原有标准和字段再生成一次。
+  max_quote_corrections: 1

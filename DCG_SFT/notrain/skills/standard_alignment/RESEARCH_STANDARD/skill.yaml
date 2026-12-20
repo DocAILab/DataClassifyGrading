@@ -1,0 +1,9 @@
+name: RESEARCH_STANDARD
+purpose: Performs a subsequent standard search after semantic refinement.
+definition: RESEARCH_STANDARD.md
+entrypoint: script/main.py
+callable: run
+settings:
+  # 可选的 output_rule 和 retry_message 用于覆盖本包指令，支持 {top_k} 和重试时的 {error}。
+  top_k: 5
+  max_attempts: 2

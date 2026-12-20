@@ -1,0 +1,10 @@
+name: INTERPRET_TABLE_NAME
+purpose: 将表名译成中文，推测表中每条记录代表的业务对象或事件。
+definition: INTERPRET_TABLE_NAME.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  output_protocol: name-translation-v1
+  evidence_role: model_hypothesis
+  evidence_validator: valid_shape

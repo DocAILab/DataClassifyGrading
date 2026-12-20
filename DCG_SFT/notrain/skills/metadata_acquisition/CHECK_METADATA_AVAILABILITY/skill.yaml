@@ -1,0 +1,12 @@
+name: CHECK_METADATA_AVAILABILITY
+purpose: Identifies which metadata attributes are currently available or missing.
+definition: CHECK_METADATA_AVAILABILITY.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    reports_visibility: true
+    outputs:
+      metadata_availability:
+        # 可用性清单用于后续规划，证据视图只记录实际取得的业务信息。
+        include_in_evidence: false

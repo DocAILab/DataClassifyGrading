@@ -1,0 +1,8 @@
+name: SYNTHESIZE_METADATA_SEMANTICS
+purpose: 综合已有的字段解释及可选语义，说明记录对象、实际属性和不确定性。
+definition: SYNTHESIZE_METADATA_SEMANTICS.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  evidence_role: model_interpretation

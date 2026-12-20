@@ -1,0 +1,5 @@
+name: RESOLVE_METADATA_CONFLICT
+purpose: 选类前，检查已获元数据与语义推断是否矛盾。
+definition: RESOLVE_METADATA_CONFLICT.md
+entrypoint: script/main.py
+callable: run

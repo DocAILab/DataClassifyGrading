@@ -1,0 +1,6 @@
+# 主检索后按原始字段名和词元查全目录的字面命中，标注位置及是否入选。
+name: LEXICAL_STANDARD_SEARCH
+purpose: 主检索后按原始字段名和词元查全目录的字面命中，标注位置及是否入选。
+definition: LEXICAL_STANDARD_SEARCH.md
+entrypoint: script/main.py
+callable: run

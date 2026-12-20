@@ -1,0 +1,7 @@
+name: INTERPRET_DOMAIN
+purpose: Level 3。仅依据行业和已有库表名解释业务场景，无权访问单列信息。
+definition: INTERPRET_DOMAIN.md
+entrypoint: script/main.py
+callable: run
+settings:
+  evidence_role: model_hypothesis

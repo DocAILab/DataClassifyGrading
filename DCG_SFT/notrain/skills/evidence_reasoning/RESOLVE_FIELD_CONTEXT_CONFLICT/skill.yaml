@@ -1,0 +1,5 @@
+name: RESOLVE_FIELD_CONTEXT_CONFLICT
+purpose: 选类前，检查目标字段与库表、同表字段命名是否冲突。
+definition: RESOLVE_FIELD_CONTEXT_CONFLICT.md
+entrypoint: script/main.py
+callable: run

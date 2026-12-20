@@ -1,0 +1,19 @@
+{
+  "training_sha256": "814e4740a9d17bea2bb2770ccb64fb36ad5ba541adfda84a3416431f4883bf06",
+  "kept": 2186,
+  "fields": 1000,
+  "stages": {
+    "metadata_acquisition": {
+      "clean": 1000
+    },
+    "semantic_interpretation": {
+      "clean": 507
+    },
+    "standard_alignment": {
+      "clean": 435
+    },
+    "evidence_reasoning": {
+      "clean": 244
+    }
+  }
+}

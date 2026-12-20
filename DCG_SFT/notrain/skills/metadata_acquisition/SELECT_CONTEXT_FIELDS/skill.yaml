@@ -1,0 +1,5 @@
+name: SELECT_CONTEXT_FIELDS
+purpose: Selects the most informative contextual fields for the target field.
+definition: SELECT_CONTEXT_FIELDS.md
+entrypoint: script/main.py
+callable: run

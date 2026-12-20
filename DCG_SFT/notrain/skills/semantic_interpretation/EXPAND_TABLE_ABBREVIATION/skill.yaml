@@ -1,0 +1,10 @@
+name: EXPAND_TABLE_ABBREVIATION
+purpose: 展开表名中的英文缩写或拼音首字母，推测表的业务主题和用途。
+definition: EXPAND_TABLE_ABBREVIATION.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  output_protocol: name-translation-v1
+  evidence_role: model_hypothesis
+  evidence_validator: valid_shape

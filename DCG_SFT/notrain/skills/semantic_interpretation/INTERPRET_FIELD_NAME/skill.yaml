@@ -1,0 +1,11 @@
+name: INTERPRET_FIELD_NAME
+purpose: 在库表和同表字段语境中翻译目标列，核对缩写候选，完整解释选义依据、所指属性和业务语境。
+definition: INTERPRET_FIELD_NAME.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  output_protocol: name-translation-v1
+  evidence_role: model_hypothesis
+  evidence_validator: valid_shape
+  explanation_hint: 用一段中文详述字段语境、对应的主体和属性、关键片段的选义依据及必要的不确定性。

@@ -1,0 +1,6 @@
+# 主检索后按原始字段名核对近似拼写，适用于名称变体和部分重合。
+name: FUZZY_STANDARD_SEARCH
+purpose: 主检索后按原始字段名核对近似拼写，适用于名称变体和部分重合。
+definition: FUZZY_STANDARD_SEARCH.md
+entrypoint: script/main.py
+callable: run

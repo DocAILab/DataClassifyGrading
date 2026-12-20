@@ -1,0 +1,11 @@
+name: GET_CONTEXT_FIELD_VALUES
+purpose: Retrieves available values of contextual fields and summarizes their semantic patterns.
+definition: GET_CONTEXT_FIELD_VALUES.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    outputs:
+      context_field_values:
+        neighbor_attribute: value
+        neighbors_input: context_fields

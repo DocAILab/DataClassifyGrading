@@ -1,0 +1,10 @@
+name: GET_COMPLETE_TABLE_CONTEXT
+purpose: Retrieves the complete available metadata context of the current table.
+definition: GET_COMPLETE_TABLE_CONTEXT.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    outputs:
+      table_context:
+        track_query: true

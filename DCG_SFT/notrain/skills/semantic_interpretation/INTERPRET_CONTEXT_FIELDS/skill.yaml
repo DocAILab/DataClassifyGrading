@@ -1,0 +1,8 @@
+name: INTERPRET_CONTEXT_FIELDS
+purpose: Level 2。已有多个同表名称时根据集合统计解释整体规律，不解释单列。
+definition: INTERPRET_CONTEXT_FIELDS.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  evidence_role: model_interpretation

@@ -1,0 +1,5 @@
+name: REFINE_STANDARD_QUERY
+purpose: Refines the standard-search query using previous retrieval results and the current semantic state.
+definition: REFINE_STANDARD_QUERY.md
+entrypoint: script/main.py
+callable: run

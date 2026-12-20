@@ -1,0 +1,5 @@
+name: IDENTIFY_MISSING_EVIDENCE
+purpose: Identifies the most important missing evidence needed to discriminate among candidate categories.
+definition: IDENTIFY_MISSING_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

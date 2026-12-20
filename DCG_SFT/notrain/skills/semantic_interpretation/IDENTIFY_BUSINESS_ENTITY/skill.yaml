@@ -1,0 +1,8 @@
+name: IDENTIFY_BUSINESS_ENTITY
+purpose: 依据领域和字段名推测业务实体，可用词元辅助区分客户、账户、证件、交易等对象。
+definition: IDENTIFY_BUSINESS_ENTITY.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  evidence_role: model_hypothesis

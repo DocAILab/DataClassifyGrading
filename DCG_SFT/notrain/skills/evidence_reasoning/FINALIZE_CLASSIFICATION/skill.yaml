@@ -1,0 +1,5 @@
+name: FINALIZE_CLASSIFICATION
+purpose: Terminates the reasoning program and produces the final classification and grading prediction.
+definition: FINALIZE_CLASSIFICATION.md
+entrypoint: script/main.py
+callable: run

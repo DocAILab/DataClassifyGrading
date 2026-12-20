@@ -1,0 +1,8 @@
+name: IDENTIFY_ATTRIBUTE_ROLE
+purpose: 判断目标列存放的属性是编号、日期、金额、状态等哪一种，可引用词元与业务实体。
+definition: IDENTIFY_ATTRIBUTE_ROLE.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  evidence_role: model_hypothesis

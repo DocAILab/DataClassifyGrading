@@ -1,0 +1,5 @@
+name: FUSE_DATABASE_EVIDENCE
+purpose: Integrates database-level semantic evidence.
+definition: FUSE_DATABASE_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

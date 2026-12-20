@@ -1,0 +1,7 @@
+name: TOKENIZE_FIELD_NAME
+purpose: 按分隔符、大小写和数字边界拆分字段名，保留原拼写与顺序。
+definition: TOKENIZE_FIELD_NAME.md
+entrypoint: script/main.py
+callable: run
+settings:
+  evidence_role: deterministic_derivation

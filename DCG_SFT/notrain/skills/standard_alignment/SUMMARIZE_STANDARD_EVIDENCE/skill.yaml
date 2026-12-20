@@ -1,0 +1,5 @@
+name: SUMMARIZE_STANDARD_EVIDENCE
+purpose: Summarizes multiple standard-search and alignment results into a unified standard-evidence state.
+definition: SUMMARIZE_STANDARD_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

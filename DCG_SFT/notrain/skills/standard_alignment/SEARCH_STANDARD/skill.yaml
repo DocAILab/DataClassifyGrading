@@ -1,0 +1,9 @@
+name: SEARCH_STANDARD
+purpose: 综合原始字段名、已取得的语义及上下文，按全目录真实定义和实例召回五个候选。
+definition: SEARCH_STANDARD.md
+entrypoint: script/main.py
+callable: run
+settings:
+  # 可选的 output_rule 和 retry_message 用于覆盖本包指令，支持 {top_k} 和重试时的 {error}。
+  top_k: 5
+  max_attempts: 2

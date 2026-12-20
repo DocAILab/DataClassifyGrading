@@ -1,0 +1,5 @@
+name: FUSE_STANDARD_EVIDENCE
+purpose: Integrates multiple standard-alignment results into a unified standard-evidence state.
+definition: FUSE_STANDARD_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

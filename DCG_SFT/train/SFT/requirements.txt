@@ -1,0 +1,7 @@
+# Planner SFT 独立训练环境。正式训练先安装适配机器 CUDA 版本的 PyTorch。
+torch>=2.7,<3
+transformers==5.10.4
+peft==0.21.0
+accelerate==1.15.0
+safetensors>=0.6
+PyYAML>=6,<7

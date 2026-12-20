@@ -1,0 +1,5 @@
+name: FUSE_METADATA_EVIDENCE
+purpose: Integrates multi-granularity metadata evidence into a unified semantic state.
+definition: FUSE_METADATA_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

@@ -1,0 +1,6 @@
+# 主检索后，核对候选定义中的适用对象、属性和限制条件，区分支持、冲突和未知。
+name: SEARCH_STANDARD_BY_DEFINITION
+purpose: 主检索后，核对候选定义中的适用对象、属性和限制条件，区分支持、冲突和未知。
+definition: SEARCH_STANDARD_BY_DEFINITION.md
+entrypoint: script/main.py
+callable: run

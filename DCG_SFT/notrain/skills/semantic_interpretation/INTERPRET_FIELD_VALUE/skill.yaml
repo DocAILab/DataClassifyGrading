@@ -1,0 +1,7 @@
+name: INTERPRET_FIELD_VALUE
+purpose: Infers possible semantics from the observed value pattern and content.
+definition: INTERPRET_FIELD_VALUE.md
+entrypoint: script/main.py
+callable: run
+settings:
+  evidence_role: model_interpretation

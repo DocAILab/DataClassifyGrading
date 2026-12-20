@@ -1,0 +1,5 @@
+name: DECIDE_NEXT_EVIDENCE_SOURCE
+purpose: Determines which available evidence source should be explored next.
+definition: DECIDE_NEXT_EVIDENCE_SOURCE.md
+entrypoint: script/main.py
+callable: run

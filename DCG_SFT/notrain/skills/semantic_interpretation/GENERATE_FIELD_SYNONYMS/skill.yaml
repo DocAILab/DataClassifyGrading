@@ -1,0 +1,8 @@
+name: GENERATE_FIELD_SYNONYMS
+purpose: 依据领域与字段名，结合可选词元和字段语义，列出同一含义的少量可检索别称。
+definition: GENERATE_FIELD_SYNONYMS.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  evidence_role: model_hypothesis

@@ -1,0 +1,25 @@
+# Planner SFT 训练参数。所有相对路径以本文件所在的 SFT 目录为起点。
+data_dir: data/SFT_data
+output_dir: outputs/training
+# 沿用历史实验的学生模型。也可改为已下载的本地 Qwen3.5-9B 目录。
+model: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+
+# 每轮全量打乱，单样本前向，按实际样本数累积梯度。超长即报错，禁止截断计划。
+epochs: 1
+seed: 42
+max_length: 5120  # 真实数据最长 4868 Token，按 1024 向上取整
+gradient_accumulation_steps: 16
+learning_rate: 0.0001
+warmup_steps: 3
+weight_decay: 0.01
+max_grad_norm: 1.0
+save_steps: 20
+gradient_checkpointing: true
+
+# 只在语言解码层的注意力投影上加 LoRA，视觉层和基座权重冻结。
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj, in_proj_qkv]

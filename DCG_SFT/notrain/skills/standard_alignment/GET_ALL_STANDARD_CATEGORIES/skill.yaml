@@ -1,0 +1,6 @@
+# 主检索后需要排查遗漏时，枚举当前领域全部叶类、数量与可核验来源。
+name: GET_ALL_STANDARD_CATEGORIES
+purpose: 主检索后需要排查遗漏时，枚举当前领域全部叶类、数量与可核验来源。
+definition: GET_ALL_STANDARD_CATEGORIES.md
+entrypoint: script/main.py
+callable: run

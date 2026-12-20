@@ -1,0 +1,5 @@
+name: ASSESS_FIELD_NAME_INFORMATIVENESS
+purpose: 选类前，判断名称能否明确业务对象、记录属性和限定条件。
+definition: ASSESS_FIELD_NAME_INFORMATIVENESS.md
+entrypoint: script/main.py
+callable: run

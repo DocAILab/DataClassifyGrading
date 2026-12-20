@@ -1,0 +1,5 @@
+name: VERIFY_CLASSIFICATION_GRADING_CONSISTENCY
+purpose: Checks semantic consistency between the predicted category and Grading-level.
+definition: VERIFY_CLASSIFICATION_GRADING_CONSISTENCY.md
+entrypoint: script/main.py
+callable: run

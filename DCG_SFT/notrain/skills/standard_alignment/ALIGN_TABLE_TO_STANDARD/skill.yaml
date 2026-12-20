@@ -1,0 +1,5 @@
+name: ALIGN_TABLE_TO_STANDARD
+purpose: Aligns table-level semantics with candidate standard categories.
+definition: ALIGN_TABLE_TO_STANDARD.md
+entrypoint: script/main.py
+callable: run

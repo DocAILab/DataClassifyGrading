@@ -1,0 +1,5 @@
+name: COMPARE_CATEGORY_HYPOTHESES
+purpose: Compares competing standard-category hypotheses.
+definition: COMPARE_CATEGORY_HYPOTHESES.md
+entrypoint: script/main.py
+callable: run

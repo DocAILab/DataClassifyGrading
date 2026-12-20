@@ -1,0 +1,5 @@
+name: FUSE_FIELD_EVIDENCE
+purpose: Integrates all available evidence directly associated with the target field.
+definition: FUSE_FIELD_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

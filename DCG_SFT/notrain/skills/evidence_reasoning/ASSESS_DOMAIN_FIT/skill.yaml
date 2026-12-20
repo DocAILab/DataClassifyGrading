@@ -1,0 +1,5 @@
+name: ASSESS_DOMAIN_FIT
+purpose: 选类前，判断字段名中的领域专有词和通用技术词。
+definition: ASSESS_DOMAIN_FIT.md
+entrypoint: script/main.py
+callable: run

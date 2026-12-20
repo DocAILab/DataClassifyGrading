@@ -1,0 +1,13 @@
+name: GET_COMPLETE_DATABASE_CONTEXT
+purpose: Retrieves the available high-level metadata context of the current database.
+definition: GET_COMPLETE_DATABASE_CONTEXT.md
+entrypoint: script/main.py
+callable: run
+settings:
+  context_limits:
+    tables: 10
+    fields_per_table: 30
+  metadata:
+    outputs:
+      database_context:
+        track_query: true

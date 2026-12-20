@@ -1,0 +1,5 @@
+name: INFER_GRADING_LEVEL
+purpose: Determines the Grading-level from the grading_level associated with the aligned standard category.
+definition: INFER_GRADING_LEVEL.md
+entrypoint: script/main.py
+callable: run

@@ -1,0 +1,5 @@
+name: RESOLVE_STANDARD_CONFLICT
+purpose: Resolves conflicts among competing standard alignments.
+definition: RESOLVE_STANDARD_CONFLICT.md
+entrypoint: script/main.py
+callable: run

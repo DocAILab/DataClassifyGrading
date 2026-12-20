@@ -1,0 +1,13 @@
+name: EXPAND_FIELD_ABBREVIATION
+purpose: 结合已取得的名称提出缩写候选，核对拼音、英文和原文的对应关系，供字段翻译继续选义。
+definition: EXPAND_FIELD_ABBREVIATION.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  output_protocol: name-translation-v1
+  evidence_role: model_hypothesis
+  evidence_validator: valid_shape
+  max_candidates: 3
+  # 仅在 Python 核出明确拼写冲突时追加一轮，设为 0 可关闭纠错。
+  max_repair_rounds: 0

@@ -1,0 +1,7 @@
+name: INTERPRET_FIELD_TYPE
+purpose: 依据已获取的类型和可选字段名说明存储形式及其对字段含义的约束。
+definition: INTERPRET_FIELD_TYPE.md
+entrypoint: script/main.py
+callable: run
+settings:
+  evidence_role: model_interpretation

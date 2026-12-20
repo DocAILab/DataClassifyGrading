@@ -1,0 +1,5 @@
+name: ALIGN_FIELD_TO_STANDARD
+purpose: Aligns the target-field semantics with candidate standard categories.
+definition: ALIGN_FIELD_TO_STANDARD.md
+entrypoint: script/main.py
+callable: run

@@ -1,0 +1,10 @@
+name: GET_TABLE_FIELDS
+purpose: Retrieves other fields from the current table to provide local schema context.
+definition: GET_TABLE_FIELDS.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    outputs:
+      table_fields:
+        track_query: true

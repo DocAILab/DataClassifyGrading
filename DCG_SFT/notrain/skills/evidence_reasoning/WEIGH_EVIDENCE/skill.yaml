@@ -1,0 +1,5 @@
+name: WEIGH_EVIDENCE
+purpose: Assesses the relative reliability and importance of available evidence.
+definition: WEIGH_EVIDENCE.md
+entrypoint: script/main.py
+callable: run

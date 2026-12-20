@@ -1,0 +1,21 @@
+# 所有相对数据路径均以本文件所在目录为基准。
+data_dir: data/no_description        # 使用无描述数据；全字段版位于 data
+
+# 使用兼容 Chat Completions 的模型服务。也可在调用时直接传入 generate(messages)。
+model:
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1  # 百炼北京，可用 DCG_BASE_URL 覆盖
+  name: qwen3.5-plus                  # 可用环境变量 DCG_MODEL 覆盖
+  api_key_env: DCG_API_KEY
+  temperature: 0
+  max_tokens: 1024
+  timeout_seconds: 90
+  enable_thinking: false             # Qwen 直接生成结构化结果，减少批处理等待时间
+  request_retries: 3                 # 网络中断、限流或临时服务错误的额外尝试次数
+  plan_retries: 2                    # 计划未通过预检时，允许模型根据错误重新规划
+
+# 按执行顺序列出四个阶段。语义解释可规划 1 至 5 步，其余阶段可规划 1 至 3 步。
+stages:
+  metadata_acquisition:    {min_skills: 1, max_skills: 3}
+  semantic_interpretation: {min_skills: 1, max_skills: 5}
+  standard_alignment:      {min_skills: 1, max_skills: 3}
+  evidence_reasoning:      {min_skills: 1, max_skills: 3}

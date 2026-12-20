@@ -1,0 +1,8 @@
+name: DISAMBIGUATE_FIELD_SEMANTICS
+purpose: 结合字段解释及可用的领域、实体、属性和同义表达，比较容易混淆的含义。
+definition: DISAMBIGUATE_FIELD_SEMANTICS.md
+entrypoint: script/main.py
+callable: run
+settings:
+  inherit_semantics: true
+  evidence_role: model_interpretation

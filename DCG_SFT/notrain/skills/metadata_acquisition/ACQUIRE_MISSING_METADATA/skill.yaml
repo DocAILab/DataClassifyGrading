@@ -1,0 +1,11 @@
+name: ACQUIRE_MISSING_METADATA
+purpose: 优先整条读取当前记录已有的元数据，一次获取可用的库名、表名、类型和样例等属性。
+definition: ACQUIRE_MISSING_METADATA.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    outputs:
+      field_metadata:
+        raw_attributes: true
+        track_query: true

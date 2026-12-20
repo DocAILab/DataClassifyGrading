@@ -1,0 +1,12 @@
+name: EXPAND_SELECTED_CONTEXT
+purpose: 凭已获取的表名展开同库同表的真实邻居，可按已选名单缩小范围，供后续查询邻居类型或值。
+definition: EXPAND_SELECTED_CONTEXT.md
+entrypoint: script/main.py
+callable: run
+settings:
+  metadata:
+    outputs:
+      context_fields:
+        track_query: true
+        target_input: table_name
+        neighbor_records: true

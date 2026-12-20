@@ -1,0 +1,9 @@
+name: SEARCH_STANDARD_BY_FIELD
+purpose: 目标字段语义明确时，优先按其具体属性核对全目录真实定义和实例，召回五个候选。
+definition: SEARCH_STANDARD_BY_FIELD.md
+entrypoint: script/main.py
+callable: run
+settings:
+  # 可选的 output_rule 和 retry_message 用于覆盖本包指令，支持 {top_k} 和重试时的 {error}。
+  top_k: 5
+  max_attempts: 2

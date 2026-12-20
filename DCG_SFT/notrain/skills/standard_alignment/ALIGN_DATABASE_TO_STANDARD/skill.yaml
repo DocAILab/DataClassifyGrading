@@ -1,0 +1,5 @@
+name: ALIGN_DATABASE_TO_STANDARD
+purpose: Aligns database-level semantics with candidate standard categories.
+definition: ALIGN_DATABASE_TO_STANDARD.md
+entrypoint: script/main.py
+callable: run

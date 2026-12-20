@@ -1,0 +1,8 @@
+name: INFER_CATEGORY
+purpose: 从本轮五个标准候选中选择一个叶子类别，绑定同一条标准记录，随后调用分级。
+definition: INFER_CATEGORY.md
+entrypoint: script/main.py
+callable: run
+settings:
+  top_k: 5
+  max_attempts: 2

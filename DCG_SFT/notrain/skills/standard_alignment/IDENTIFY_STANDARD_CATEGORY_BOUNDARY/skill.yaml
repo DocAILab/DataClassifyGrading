@@ -1,0 +1,6 @@
+# 主检索后，比较容易混淆的候选。已有实例或定义证据时优先引用它们。
+name: IDENTIFY_STANDARD_CATEGORY_BOUNDARY
+purpose: 主检索后，比较容易混淆的候选。已有实例或定义证据时优先引用它们。
+definition: IDENTIFY_STANDARD_CATEGORY_BOUNDARY.md
+entrypoint: script/main.py
+callable: run

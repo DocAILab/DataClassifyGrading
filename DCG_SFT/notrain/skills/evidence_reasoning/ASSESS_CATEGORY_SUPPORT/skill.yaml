@@ -1,0 +1,7 @@
+name: ASSESS_CATEGORY_SUPPORT
+purpose: 怀疑漏召时，选类前评估全部叶子类别的证据支持度。
+definition: ASSESS_CATEGORY_SUPPORT.md
+entrypoint: script/main.py
+callable: run
+settings:
+  statuses: [支持, 明确冲突, 证据不足]

@@ -1,0 +1,7 @@
+name: COMPARE_STANDARD_CANDIDATES
+purpose: Compares competing standard candidates based on accumulated semantic evidence.
+definition: COMPARE_STANDARD_CANDIDATES.md
+entrypoint: script/main.py
+callable: run
+settings:
+  max_reason_length: 240

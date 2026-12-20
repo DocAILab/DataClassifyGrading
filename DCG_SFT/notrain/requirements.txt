@@ -1,0 +1,4 @@
+PyYAML>=6,<7
+pywin32>=308; sys_platform == "win32"
+# 字段缩写包按词组核验汉语拼音首字母。
+pypinyin>=0.51,<0.60

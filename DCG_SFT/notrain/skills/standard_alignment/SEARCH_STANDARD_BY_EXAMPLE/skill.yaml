@@ -1,0 +1,6 @@
+# 主检索后，按字段语义核对候选标准实际列举的实例。
+name: SEARCH_STANDARD_BY_EXAMPLE
+purpose: 主检索后，按字段语义核对候选标准实际列举的实例。
+definition: SEARCH_STANDARD_BY_EXAMPLE.md
+entrypoint: script/main.py
+callable: run

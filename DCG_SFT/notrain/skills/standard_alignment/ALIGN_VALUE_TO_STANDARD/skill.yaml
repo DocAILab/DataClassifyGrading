@@ -1,0 +1,5 @@
+name: ALIGN_VALUE_TO_STANDARD
+purpose: Aligns value-derived semantics with candidate standard categories.
+definition: ALIGN_VALUE_TO_STANDARD.md
+entrypoint: script/main.py
+callable: run
